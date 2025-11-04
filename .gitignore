@@ -1,0 +1,41 @@
+### Dependencies ###
+/node_modules
+/.pnp
+.pnp.js
+
+### TypeScript output ###
+# Compiled JavaScript and map files
+/dist
+/build
+/out
+/lib
+/downloads
+*.js
+*.js.map
+
+### Build and Test Artifacts ###
+/coverage
+/.nyc_output
+/test_results.xml
+
+### Configuration and Environment Files ###
+# Environment variables
+.env
+.env.*
+.DS_Store
+
+# IDE and Editor-specific files
+.vscode
+.idea
+*.sublime-project
+*.sublime-workspace
+
+# Logs and temporary files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
