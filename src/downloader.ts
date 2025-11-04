@@ -53,6 +53,7 @@ async function downloadSegment(url: string, segment: SegmentInfo, meta: Download
     fs.writeSync(file, chunk, 0, chunk.length, null);
     segment.downloaded += chunk.length;
 
+    // Update total progress
     const totalDownloaded = meta.segments.reduce((a, s) => a + s.downloaded, 0);
     showProgress(totalDownloaded, meta.totalSize);
 
@@ -110,6 +111,7 @@ function merge(meta: DownloadMetadata) {
   for (const seg of meta.segments) {
     const data = fs.readFileSync(seg.tempPath);
     fs.writeSync(output, data);
+    fs.unlinkSync(seg.tempPath); // cleanup temp file after merge
   }
 
   fs.closeSync(output);
@@ -131,9 +133,10 @@ export async function segmentedDownload(url: string, filename: string, parts = D
     log("✅ Resuming existing download");
   }
 
-  for (const seg of meta.segments) {
-    await downloadSegmentWithRetry(url, seg, meta);
-  }
+  // ✅ Parallel download of all segments
+  await Promise.all(
+    meta.segments.map(seg => downloadSegmentWithRetry(url, seg, meta))
+  );
 
   merge(meta);
   log("✅ Download completed");
